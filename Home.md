@@ -22,3 +22,4 @@ Welcome to the Morphine wiki!
 
 * [Examples](https://github.com/KlimMalgin/Morphine/wiki/Examples)
   * [Create Morphine](https://github.com/KlimMalgin/Morphine/wiki/Examples#create-morphine)
+  * [Listeners](https://github.com/KlimMalgin/Morphine/wiki/Examples#listeners)
