@@ -1,6 +1,6 @@
 # Examples
 
-#### Create Morphine:  
+#### Create Morphine
 
 ```js
 // Path only:
@@ -48,4 +48,21 @@ var m = new Morphine({
 var m = new Morphine();
 // result:
 {}
+```
+
+#### Listeners
+
+```js
+// Create add listener
+var morph = new Morphine();
+morph.on('add', function (e) {
+  console.log(e);
+});
+morph.set('Application.Collections.Users.$');
+
+// Emitted events:
+// > Event {type: "add", relativePath: "Application", path: "Application", fieldName: "Application"}
+// > Event {type: "add", relativePath: "Application.Collections", path: "Application.Collections", fieldName: "Collections"}
+// > Event {type: "add", relativePath: "Application.Collections.Users", path: "Application.Collections.Users", fieldName: "Users"}
+
 ```
