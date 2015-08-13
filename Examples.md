@@ -1,5 +1,3 @@
-# Examples
-
 ### Create Morphine
 
 ```js
@@ -77,4 +75,16 @@ morph.set('Application.Collections.Users.$');
 // > Event {type: "change", relativePath: "", path: "Application", fieldName: "Application"}
 // > Event {type: "change", relativePath: "Application", path: "Application.Collections", fieldName: "Collections"}
 // > Event {type: "change", relativePath: "Application.Collections", path: "Application.Collections.Users", fieldName: "Users"}
+```
+
+#### Remove events
+```js
+var morph = new Morphine('Application.Collections.Users');
+morph.on('remove', function (e) {
+  console.log(e);
+});
+morph.remove('Application.Collections');
+
+// Emitted events:
+// > Event {type: "remove", relativePath: "Application.Collections", path: "Application.Collections", fieldName: "Collections"}
 ```
