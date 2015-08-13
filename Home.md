@@ -1,4 +1,4 @@
-### Parts
+### Docs
 
 * [Morphine API methods](https://github.com/KlimMalgin/Morphine/wiki/API)
 * [Examples](https://github.com/KlimMalgin/Morphine/wiki/Examples)
