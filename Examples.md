@@ -79,7 +79,7 @@ morph.set('Application.Collections.Users.$');
 
 #### Remove events
 ```js
-var morph = new Morphine('Application.Collections.Users');
+var morph = new Morphine('Application.Collections.Users.$');
 morph.on('remove', function (e) {
   console.log(e);
 });
@@ -87,4 +87,24 @@ morph.remove('Application.Collections');
 
 // Emitted events:
 // > Event {type: "remove", relativePath: "Application.Collections", path: "Application.Collections", fieldName: "Collections"}
+```
+
+#### All events
+```js
+var morph = new Morphine('Application.Collections.Users.$'),
+    Users = morph.get('Application.Collections.Users');
+morph.on('all', function (e) {
+  console.log(e);
+});
+Users.set('$.login', 'Oleg');
+Users.set('0.pass', '123456');
+Users.remove('0.pass');
+
+// Emitted events:
+// > Event {type: "add", relativePath: "0", path: "Application.Collections.Users.0", fieldName: "0"}
+// > Event {type: "add", relativePath: "0.login", path: "Application.Collections.Users.0.login", fieldName: "login"}
+// > Event {type: "change", relativePath: "0", path: "Application.Collections.Users.0.login", fieldName: "login"}
+// > Event {type: "add", relativePath: "0.pass", path: "Application.Collections.Users.0.pass", fieldName: "pass"}
+// > Event {type: "change", relativePath: "0", path: "Application.Collections.Users.0.pass", fieldName: "pass"}
+// > Event {type: "remove", relativePath: "0.pass", path: "Application.Collections.Users.0.pass", fieldName: "pass"}
 ```
